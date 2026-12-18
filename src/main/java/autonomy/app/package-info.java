@@ -1,6 +1,7 @@
 /**
  * Runnable programs. {@link autonomy.app.LiveScan} shows the lidar and records sessions,
  * {@link autonomy.app.DriveRobot} drives with the arrow keys, {@link autonomy.app.SimViewer} shows the
- * simulated world, and {@link autonomy.app.MapViewer} maps, runs SLAM and explores.
+ * simulated world, {@link autonomy.app.MapViewer} maps, runs SLAM and explores, and
+ * {@link autonomy.app.SimBridge} serves the simulator on rosbridge as a fake TurtleBot 4.
  */
 package autonomy.app;

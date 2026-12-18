@@ -68,7 +68,7 @@ public final class MapViewer {
         RobotIO base = switch (o.mode) {
             case SIM -> sim;
             case REPLAY -> new ReplayRobotIO(Path.of(o.replay), o.speed, o.loop);
-            case REAL -> RosRobotIO.connect(o.endpoint, "/scan", o.cmdTopic);
+            case REAL -> RosRobotIO.connect(o.endpoint, null, o.cmdTopic);
         };
         CollisionDetector.Config zones = CollisionDetector.Config.defaults().withLidarOffsetDegrees(o.lidarOffset);
         boolean filtered = !o.unsafe && o.mode != LiveScan.Mode.REPLAY;
@@ -390,7 +390,7 @@ public final class MapViewer {
     private static final class Options {
         LiveScan.Mode mode;
         String endpoint = "ws://192.168.185.3:9090";
-        String cmdTopic = "/cmd_vel_unstamped";
+        String cmdTopic;
         String replay;
         double speed = 1.0;
         double lidarOffset;
