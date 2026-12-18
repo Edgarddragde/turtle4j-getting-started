@@ -242,8 +242,8 @@ public final class DriveRobot {
     private static final class Options {
         LiveScan.Mode mode;
         String endpoint = "ws://192.168.185.3:9090";
-        String scanTopic = "/scan";
-        String cmdTopic = "/cmd_vel_unstamped";
+        String scanTopic;
+        String cmdTopic;
         double lidarOffset;
         boolean unsafe;
 

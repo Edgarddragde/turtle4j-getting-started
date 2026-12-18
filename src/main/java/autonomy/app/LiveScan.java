@@ -53,7 +53,7 @@ public class LiveScan {
         RobotIO robot = switch (options.mode) {
             case SIM -> new SafeRobotIO(sim, new CollisionDetector(zones));
             case REPLAY -> new ReplayRobotIO(Path.of(options.replay), options.speed, options.loop);
-            case REAL -> RosRobotIO.connect(options.endpoint, options.scanTopic, "/cmd_vel_unstamped");
+            case REAL -> RosRobotIO.connect(options.endpoint, options.scanTopic, null);
         };
         Mode mode = options.mode;
         System.out.println("Mode: " + mode + " — " + robot.describe());
@@ -144,7 +144,7 @@ public class LiveScan {
     private static final class Options {
         Mode mode = Mode.REAL;
         String endpoint = "ws://localhost:9090";
-        String scanTopic = "/scan";
+        String scanTopic;
         String replay;
         double speed = 1.0;
         double lidarOffset;
